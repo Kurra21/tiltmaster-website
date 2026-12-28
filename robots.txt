@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tiltmaster.app/sitemap.xml

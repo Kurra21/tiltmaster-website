@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TiltMaster — Offline 3D Poker Solver, Exact ICM &amp; Elite Analytics</title>
+  <meta name="description" content="Stop guessing on tournament bubbles and tough river spots. TiltMaster is an offline-first 3D poker solver, Exact 2–9 seat ICM calculator, 10–100 BB GTO range lab, spot trainer & Elite bankroll analytics app for Android." />
+  <link rel="canonical" href="https://tiltmaster.app/" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tiltmaster.app/" />
+  <meta property="og:title" content="TiltMaster — Offline 3D Poker Solver, Exact ICM & Coach" />
+  <meta property="og:description" content="3D Villain Ranges, Exact Malmuth-Harville ICM, 10–100 BB GTO Preflop Lab, Interactive Spot Trainer & Elite Bankroll Leak Analytics with CSV/PDF export." />
+  <meta property="og:image" content="https://tiltmaster.app/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TiltMaster — Play Like The House" />
+  <meta name="twitter:description" content="Offline 3D poker solver, Exact ICM, 10–100 BB GTO charts & Elite session leak analytics." />
+  <meta name="twitter:image" content="https://tiltmaster.app/assets/og-banner.png" />
+
+  <!-- Exact App Typography: Outfit + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a class="brand" href="#">
+        <img class="brand-icon" src="assets/icon.png" alt="TiltMaster Crest" />
+        <span class="brand-wordmark">Tilt<span>Master</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#interactive-lab">3D Range Lab</a>
+        <a href="#coach">Kitsune Coach</a>
+        <a href="#showcase">App Preview</a>
+        <a href="#compare">Compare</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy-policy.html">Privacy</a>
+      </div>
+      <a class="btn-3d btn-gold btn-sm" href="https://play.google.com/store/apps/details?id=com.tiltsolver.app" target="_blank" rel="noopener">
+        Get on Google Play
+      </a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Offline 3D Poker Solver &bull; Exact ICM &bull; Coach</span>
+        <h1>Stop Guessing on the Bubble. <span class="gold-text">Play Like the House.</span></h1>
+        <p class="hero-lead">
+          Your pocket Monte Carlo poker lab for Cash tables and MTTs. Run <strong>3D Villain Ranges</strong>, exact <strong>2–9 seat ICM</strong>, <strong>10–100 BB GTO charts</strong>, and <strong>Elite bankroll leak analytics</strong>—100% offline, with zero $100/mo web solver lock-in.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-3d btn-gold" href="https://play.google.com/store/apps/details?id=com.tiltsolver.app" target="_blank" rel="noopener">
+            ▶ Download on Google Play
+          </a>
+          <a class="btn-3d btn-glass" href="#interactive-lab">
+            Try Live 3D Range Lab
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-well">
+            <div class="stat-val">10–100 BB</div>
+            <div class="stat-lbl">GTO + ICM 3D Charts</div>
+          </div>
+          <div class="stat-well">
+            <div class="stat-val">2–9 Seat</div>
+            <div class="stat-lbl">Exact Malmuth-Harville</div>
+          </div>
+          <div class="stat-well">
+            <div class="stat-val">CSV &amp; PDF</div>
+            <div class="stat-lbl">Date-Range Exports</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-aura"></div>
+        <div class="phone-frame">
+          <img src="assets/screens/01_home_dashboard.png" alt="TiltMaster Home Dashboard" />
+        </div>
+        <img class="kitsune-float" src="assets/kitsune-smirk.png" alt="TiltMaster Kitsune Poker Coach" />
+        <div class="hero-bubble">
+          <div class="hero-bubble-tag">TILTMASTER SAYS</div>
+          <div class="hero-bubble-text" id="hero-bubble-text">“Calling 75% pot vs a Nit with 28% equity? Bold charity strategy.”</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trust Strip -->
+  <div class="trust-strip">
+    <div class="container trust-items">
+      <span><i class="trust-dot"></i> 100% Offline Casino-Ready Engine</span>
+      <span><i class="trust-dot"></i> True 4-Color Vector Suits (<strong class="suit-s">♠</strong> <strong class="suit-h">♥</strong> <strong class="suit-d">♦</strong> <strong class="suit-c">♣</strong>)</span>
+      <span><i class="trust-dot"></i> 7-Day Free Trial on Pro &amp; Elite</span>
+      <span><i class="trust-dot"></i> Private On-Device Data Storage</span>
+    </div>
+  </div>
+
+  <!-- 6-Pillar Feature Bento -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill pill-emerald">Six Pro Tools • One Luxury App</span>
+        <h2>Everything Serious Players Pay Four Apps For</h2>
+        <p>Built from the felt up for live WSOP tournament breaks, deep-stack cash grinders, and late-night hand study.</p>
+      </div>
+      <div class="bento-grid">
+        <article class="card-3d feature-card">
+          <div class="feature-card-top">
+            <div class="feature-icon">♠</div>
+            <span class="pill">5 Free / Day</span>
+          </div>
+          <h3>3D Hand Solver &amp; Villain Ranges</h3>
+          <p>Model Cash or MTT spots on Preflop, Flop, Turn, or River with live 13×13 Villain ranges weighted by sizing, board texture, and player type (Nit, Station, Maniac, Reg).</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-card-top">
+            <div class="feature-icon">✦</div>
+            <span class="pill pill-purple">Pro &amp; Elite</span>
+          </div>
+          <h3>Kitsune TiltMaster Coach</h3>
+          <p>Unfiltered EV/MDF audits, blocker &amp; nut-advantage reads, tempting-trap warnings, 7-day archive with PDF export, plus Elite <em>Defend Your Play</em> debates.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-card-top">
+            <div class="feature-icon">🏆</div>
+            <span class="pill pill-cyan">Exact Math</span>
+          </div>
+          <h3>Exact 2–9 Seat ICM &amp; Bubble Factor</h3>
+          <p>Compute true Malmuth-Harville dollar equities, Bubble Factors, and Risk Premiums completely offline—and sync your exact Bubble Factor into the Hand Solver in one tap.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-card-top">
+            <div class="feature-icon">⊞</div>
+            <span class="pill pill-emerald">10–100 BB</span>
+          </div>
+          <h3>Preflop Lab &amp; 3D Compare Diff</h3>
+          <p>Browse interactive 3D charts for Open Raise, vs Open, vs 3-Bet, Push/Fold &amp; ICM—or diff ChipEV vs Bubble ICM side-by-side to see every tightened combo.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-card-top">
+            <div class="feature-icon">⚡</div>
+            <span class="pill">Drill • Orbit • Blitz</span>
+          </div>
+          <h3>Interactive Spot Trainer</h3>
+          <p>Sharpen your instincts across RFI, vs Open, Push/Fold, ICM, and Live Exploit packs with instant EV grading, 8-Handed Orbit Mode, and 60-Second Blitz.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-card-top">
+            <div class="feature-icon">📊</div>
+            <span class="pill pill-emerald">CSV &amp; PDF</span>
+          </div>
+          <h3>Session Guard &amp; Leak Analytics</h3>
+          <p>Track Cash $/hr &amp; BB/hr, MTT ROI &amp; ITM %, Stop-Loss/Stop-Win alerts, 3D Bankroll P/L curves, multi-month Ego Leak diagnostics, and date-range CSV/PDF exports.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 13x13 GTO / ICM Lab Preview -->
+  <section id="interactive-lab">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill pill-purple">Try It Right Here</span>
+        <h2>Feel the 3D Range &amp; Bubble ICM Diff Engine</h2>
+        <p>Toggle between <strong>BTN 40 BB ChipEV</strong> and <strong>Stone Bubble ICM 3D Diff (BF 3.31x)</strong>, then tap any hand in the 13×13 grid below.</p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card-3d">
+          <div class="mode-tabs">
+            <button id="tab-chipev" class="mode-tab active" onclick="setMatrixMode('chipev')">BTN 40 BB • ChipEV</button>
+            <button id="tab-diff" class="mode-tab" onclick="setMatrixMode('diff')">Compare: Bubble ICM Diff</button>
+          </div>
+          <div class="matrix-shell">
+            <div id="interactive-matrix" class="matrix-grid"></div>
+          </div>
+          <div id="matrix-legend" class="matrix-legend">
+            <span class="legend-item"><span class="legend-swatch m-raise"></span> Open Raise</span>
+            <span class="legend-item"><span class="legend-swatch m-call"></span> Call / Flat</span>
+            <span class="legend-item"><span class="legend-swatch m-mixed"></span> Mixed</span>
+            <span class="legend-item"><span class="legend-swatch m-fold"></span> Fold</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="pill pill-cyan">Interactive Hand Inspector</span>
+          <h3 style="font-family: var(--font-display); font-size: 30px; margin: 14px 0 10px; line-height: 1.15;">
+            See Exactly Which Combos Torch EV on the Bubble
+          </h3>
+          <p style="color: var(--muted); font-size: 15.5px;">
+            Most players either over-fold scared or punt 35 BB stacks calling thin flips on the stone bubble. TiltMaster’s 3D Diff highlights every single hand that shifts when tournament survival tax kicks in.
+          </p>
+          <div class="inspector-well">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <strong id="inspect-hand-title" style="font-family: var(--font-display); font-size: 18px;">TAP-TO-INSPECT: A5s</strong>
+              <span id="inspect-hand-badge" class="pill">OPEN RAISE (100%)</span>
+            </div>
+            <p id="inspect-hand-desc" style="margin:0; font-size:14.5px; color: var(--ink);"></p>
+          </div>
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="pill pill-emerald">Exact BF 3.31x Sync</span>
+            <span class="pill">4-Color Vector Suits</span>
+            <span class="pill pill-purple">Zero Internet Needed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet TiltMaster Kitsune Coach -->
+  <section id="coach">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill pill-purple">Meet Your 3D Poker Coach</span>
+        <h2>Brutal Honesty Backed by Real Poker Math</h2>
+        <p>Polite solvers won't stop you from hero-calling a Nit on the river. Click a mood below to see how TiltMaster reacts to your plays.</p>
+      </div>
+
+      <div class="coach-stage">
+        <div class="coach-visual">
+          <img id="coach-img" src="assets/kitsune-facepalm.png" alt="TiltMaster Kitsune Expression" />
+          <span class="pill pill-emerald" style="margin-top: 8px;">60 FPS Animated Kitsune Spirit</span>
+        </div>
+
+        <div>
+          <div class="mood-pills">
+            <button class="mood-btn active" data-mood="disbelief" onclick="setCoachMood('disbelief')">Disbelief (Punt)</button>
+            <button class="mood-btn" data-mood="shark" onclick="setCoachMood('shark')">Shark Grin (Value)</button>
+            <button class="mood-btn" data-mood="debate" onclick="setCoachMood('debate')">Prove It (Debate)</button>
+            <button class="mood-btn" data-mood="impressed" onclick="setCoachMood('impressed')">Respect (ICM Fold)</button>
+          </div>
+
+          <div class="speech-card">
+            <span id="coach-badge" class="pill pill-purple">EGO LEAK 9/10 • DISBELIEF</span>
+            <div id="coach-headline" class="speech-headline">CERTIFIED BUBBLE SUICIDE DETECTED</div>
+            <ul id="coach-bullets" class="speech-bullets"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Real-App Showcase -->
+  <section id="showcase">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">Real Screenshots • Zero Renders</span>
+        <h2>Inside TiltMaster: Monte Carlo Emerald &amp; 18K Gold</h2>
+        <p>Tap any tool below to preview the exact Android experience.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="screen-nav">
+          <button class="screen-item active" onclick="setShowcaseScreen(0)">
+            <div class="screen-item-title">Home Command Center <span>→</span></div>
+            <div class="screen-item-desc">One-tap access to Hand Solver, TiltMaster, ICM, Preflop Lab, Spot Trainer, Session Guard &amp; Tilt Reset.</div>
+          </button>
+          <button class="screen-item" onclick="setShowcaseScreen(1)">
+            <div class="screen-item-title">3D Villain Hand Range &amp; Custom Lines <span>→</span></div>
+            <div class="screen-item-desc">Grade Fold, Call, Bet/Raise, or Shove against live 13×13 range compositions.</div>
+          </button>
+          <button class="screen-item" onclick="setShowcaseScreen(2)">
+            <div class="screen-item-title">Kitsune TiltMaster Breakdowns <span>→</span></div>
+            <div class="screen-item-desc">Ego Leak score, 4-color inline suits, EV/MDF math, 7-day archive &amp; 1-tap PDF download.</div>
+          </button>
+          <button class="screen-item" onclick="setShowcaseScreen(3)">
+            <div class="screen-item-title">Compare Strats 3D Diff <span>→</span></div>
+            <div class="screen-item-desc">Spot every hand that tightens or shifts between ChipEV, Bubble ICM, and Live Exploits.</div>
+          </button>
+          <button class="screen-item" onclick="setShowcaseScreen(4)">
+            <div class="screen-item-title">Exact 2–9 Seat ICM Calculator <span>→</span></div>
+            <div class="screen-item-desc">Live Bubble Factor matrix, Risk Premiums, Dollar EV swings &amp; 1-tap Solver sync.</div>
+          </button>
+          <button class="screen-item" onclick="setShowcaseScreen(5)">
+            <div class="screen-item-title">Interactive Spot Trainer <span>→</span></div>
+            <div class="screen-item-desc">Drill packs, 8-Handed Orbit Mode, 60-Second Blitz &amp; instant auto-scroll grading.</div>
+          </button>
+          <button class="screen-item" onclick="setShowcaseScreen(6)">
+            <div class="screen-item-title">Elite Session &amp; Leak Analytics <span>→</span></div>
+            <div class="screen-item-desc">Bankroll P/L curve, Cash $/hr &amp; BB/hr, MTT ROI, Deep Leak Diagnostics &amp; Date-Range CSV/PDF export.</div>
+          </button>
+        </div>
+
+        <div class="showcase-phone-wrap">
+          <div class="showcase-phone">
+            <img id="showcase-img" src="assets/screens/01_home_dashboard.png" alt="TiltMaster App Screenshot" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Solver Comparison Table -->
+  <section id="compare">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill pill-emerald">Side-by-Side Comparison</span>
+        <h2>How TiltMaster Compares to Industry Solvers</h2>
+        <p>Get offline 3D ranges, Exact ICM, interactive training, coaching debates, and bankroll analytics—for up to <strong>90% less</strong> than web-only subscriptions.</p>
+      </div>
+
+      <div class="compare-shell">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature / Capability</th>
+              <th class="col-tm">
+                <span class="pill" style="font-size:10px; padding:3px 9px; margin-bottom:6px;">Best Value</span><br />
+                TiltMaster<br />
+                <span style="font-size:12px; font-weight:600; color:var(--emerald);">Pro $4.99 • Elite $9.99</span>
+              </th>
+              <th>
+                GTO Wizard<br />
+                <span style="font-size:12px; font-weight:500; color:var(--muted);">$49 – $129 / mo</span>
+              </th>
+              <th>
+                GTO Lab / Base<br />
+                <span style="font-size:12px; font-weight:500; color:var(--muted);">$29 – $79 / mo</span>
+              </th>
+              <th>
+                ICMIZER 3<br />
+                <span style="font-size:12px; font-weight:500; color:var(--muted);">$18 – $33 / mo</span>
+              </th>
+              <th>
+                Bankroll Trackers<br />
+                <span style="font-size:12px; font-weight:500; color:var(--muted);">$5 – $10 / mo</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monthly Cost</td>
+              <td class="col-tm"><span class="c-gold">$4.99 – $9.99</span><br /><span style="font-size:11.5px; color:var(--emerald);">7-Day Free Trial</span></td>
+              <td>$49 – $129 / mo</td>
+              <td>$29 – $79 / mo</td>
+              <td>$18 – $33 / mo</td>
+              <td>$5 – $10 / mo</td>
+            </tr>
+            <tr>
+              <td>100% Offline Casino Floor Mode</td>
+              <td class="col-tm"><span class="c-yes">✓ Full Offline</span></td>
+              <td><span class="c-no">✕ Web Only</span></td>
+              <td><span class="c-no">✕ Cloud Only</span></td>
+              <td><span class="c-no">✕ Cloud Only</span></td>
+              <td><span class="c-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>3D Hand Solver &amp; Live Villain Ranges</td>
+              <td class="col-tm"><span class="c-yes">✓ 13×13 Dynamic</span></td>
+              <td><span class="c-yes">✓</span></td>
+              <td><span class="c-yes">✓</span></td>
+              <td><span class="c-part">Preflop Only</span></td>
+              <td><span class="c-no">—</span></td>
+            </tr>
+            <tr>
+              <td>Exact 2–9 Seat Malmuth-Harville ICM</td>
+              <td class="col-tm"><span class="c-yes">✓ Pro &amp; Elite</span></td>
+              <td><span class="c-part">$89–$129 Tier</span></td>
+              <td><span class="c-part">Top Tier Only</span></td>
+              <td><span class="c-yes">✓</span></td>
+              <td><span class="c-no">—</span></td>
+            </tr>
+            <tr>
+              <td>10–100 BB Preflop Charts &amp; 3D Compare Diff</td>
+              <td class="col-tm"><span class="c-yes">✓ Charts + Diff</span></td>
+              <td><span class="c-yes">✓</span></td>
+              <td><span class="c-yes">✓</span></td>
+              <td><span class="c-part">Push/Fold</span></td>
+              <td><span class="c-no">—</span></td>
+            </tr>
+            <tr>
+              <td>Interactive Spot Trainer (Drill, Orbit, 60s Blitz)</td>
+              <td class="col-tm"><span class="c-yes">✓ All 3 Modes</span></td>
+              <td><span class="c-yes">✓</span></td>
+              <td><span class="c-yes">✓</span></td>
+              <td><span class="c-part">SNG Coach</span></td>
+              <td><span class="c-no">—</span></td>
+            </tr>
+            <tr>
+              <td>Animated 3D Coach &amp; Live Read Debates</td>
+              <td class="col-tm"><span class="c-gold">✓ Kitsune Coach</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+            </tr>
+            <tr>
+              <td>Cash &amp; MTT Session Guard + Bankroll Curve</td>
+              <td class="col-tm"><span class="c-yes">✓ Built-In</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>Ego Leak Diagnostics + Date-Range CSV &amp; PDF</td>
+              <td class="col-tm"><span class="c-yes">✓ CSV &amp; PDF</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-part">CSV Only</span></td>
+            </tr>
+            <tr>
+              <td>60-Second Tilt Reset Cooldown Timer</td>
+              <td class="col-tm"><span class="c-yes">✓ Built-In</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+              <td><span class="c-no">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-footnote">
+        Competitor pricing reflects publicly listed standard monthly tiers and may vary by plan or annual billing. All product names are trademarks of their respective owners.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">Transparent Pricing • Cancel Anytime</span>
+        <h2>Pro Solver Power Without the $99/mo Tax</h2>
+        <p>Start free today or unlock Pro &amp; Elite with a <strong>7-day free trial</strong> via Google Play Billing.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="card-3d price-card">
+          <div>
+            <span class="pill pill-cyan">Starter</span>
+            <h3 style="font-family:var(--font-display); font-size:24px; margin:12px 0 0;">Free</h3>
+            <div class="price-amount">$0 <span>/ month</span></div>
+            <p style="font-size:13.5px; color:var(--muted);">Everything you need to test the felt daily.</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span> 5 daily Hand Solver analyses (+1 via optional short video)</li>
+              <li><span class="check">✓</span> 10 daily RFI Spot Trainer hands</li>
+              <li><span class="check">✓</span> Starter 40 BB &amp; 100 BB ChipEV Preflop Charts</li>
+              <li><span class="check">✓</span> Dynamic 13×13 Villain Range Matrix</li>
+              <li><span class="check">✓</span> Full Session Guard, Tilt Reset &amp; Sessions CSV export</li>
+            </ul>
+          </div>
+          <a class="btn-3d btn-glass" href="https://play.google.com/store/apps/details?id=com.tiltsolver.app" target="_blank" rel="noopener">Start Free on Android</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="card-3d price-card">
+          <div>
+            <span class="pill pill-emerald">7-Day Free Trial</span>
+            <h3 style="font-family:var(--font-display); font-size:24px; margin:12px 0 0;">TiltMaster Pro</h3>
+            <div class="price-amount">$4.99 <span>/ month</span></div>
+            <p style="font-size:13.5px; color:var(--muted);">Built for regular Cash &amp; MTT players.</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span> 100% Ad-Free Unlimited Hand Solver</li>
+              <li><span class="check">✓</span> Exact 2–9 Seat ICM &amp; Bubble Factor Calculator</li>
+              <li><span class="check">✓</span> Full 10–100 BB Preflop Library (RFI, vs Open, 3-Bet, Push/Fold &amp; ICM)</li>
+              <li><span class="check">✓</span> Unlimited Spot Trainer: Orbit (8) &amp; 60s Blitz</li>
+              <li><span class="check">✓</span> TiltMaster Hand Breakdowns &amp; 7-Day PDF Export</li>
+            </ul>
+          </div>
+          <a class="btn-3d btn-emerald" href="https://play.google.com/store/apps/details?id=com.tiltsolver.app" target="_blank" rel="noopener">Try Pro Free for 7 Days</a>
+        </div>
+
+        <!-- Elite -->
+        <div class="card-3d price-card elite">
+          <div>
+            <span class="pill">Most Popular • 7-Day Free Trial</span>
+            <h3 style="font-family:var(--font-display); font-size:24px; margin:12px 0 0; color: var(--gold-bright);">TiltMaster Elite</h3>
+            <div class="price-amount" style="color: var(--gold-bright);">$9.99 <span>/ month</span></div>
+            <p style="font-size:13.5px; color:var(--muted);">The complete tournament &amp; cash edge.</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span> Everything in Pro — zero limits, zero ads</li>
+              <li><span class="check">✓</span> <strong>Compare Strats 3D Diff</strong> + Live Exploit Charts &amp; Drills</li>
+              <li><span class="check">✓</span> Interactive <strong>Defend Your Play</strong> TiltMaster Debates</li>
+              <li><span class="check">✓</span> TiltMaster Ultra Pack for deepest hand breakdowns</li>
+              <li><span class="check">✓</span> <strong>Elite Session &amp; Leak Analytics</strong> (Bankroll Curve, Street/Position/Villain Leaks, Leak CSV &amp; Analytics PDF by date)</li>
+            </ul>
+          </div>
+          <a class="btn-3d btn-gold" href="https://play.google.com/store/apps/details?id=com.tiltsolver.app" target="_blank" rel="noopener">Try Elite Free for 7 Days</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill pill-cyan">Questions &amp; Answers</span>
+        <h2>Built for Real Casino Floors</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">Does TiltMaster work offline in casino basements with no signal? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Yes. The Hand Solver, 13×13 Villain Ranges, Exact Malmuth-Harville ICM Calculator, 10–100 BB Preflop Lab, Spot Trainer, TiltMaster breakdowns, Session Guard, and CSV/PDF exports all run 100% locally on your device.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I export my sessions and leak analytics to Excel or Google Sheets? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Yes. Pick any preset (7D, 30D, 90D, YTD, All Time) or a custom Start–End date range in the Session tab to download clean RFC-4180 CSV spreadsheets and formatted multi-page PDF reports straight to your phone.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is TiltMaster a gambling app? <span class="faq-plus">+</span></button>
+          <div class="faq-a">No. TiltMaster is strictly an 18+ educational poker strategy, mathematical ICM, and bankroll study companion. It does not offer real-money gambling, wagering, or cash prizes.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How is my privacy protected? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Your sessions, solved hands, and profile are stored locally on your Android device. Do Not Sell or Share is enabled by default, Pro and Elite never show ads, and you can delete all local data with one tap anytime.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section style="padding-top: 24px;">
+    <div class="container">
+      <div class="cta-banner">
+        <span class="pill">Ready for Your Next Break?</span>
+        <h2>Bring a Monte Carlo Poker Lab in Your Pocket</h2>
+        <p style="color: var(--muted); max-width: 560px; margin: 0 auto 26px;">
+          Download TiltMaster on Android today and start your 7-day free trial on Pro or Elite via Google Play.
+        </p>
+        <a class="btn-3d btn-gold" href="https://play.google.com/store/apps/details?id=com.tiltsolver.app" target="_blank" rel="noopener">
+          ▶ Get TiltMaster on Google Play
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div class="brand">
+          <img class="brand-icon" src="assets/icon.png" alt="TiltMaster" style="width:32px;height:32px;" />
+          <span class="brand-wordmark" style="font-size:18px;">Tilt<span>Master</span></span>
+        </div>
+        <div class="footer-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="delete-account.html">Account Deletion</a>
+          <a href="app-ads.txt">app-ads.txt</a>
+          <a href="mailto:support@tiltsolver.app">support@tiltsolver.app</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12.5px;">
+        <span>&copy; 2026 TiltMaster (tiltmaster.app). All rights reserved.</span>
+        <span>18+ Educational Poker Strategy &amp; Bankroll Companion. No real-money gambling or wagering.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
