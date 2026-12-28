@@ -779,6 +779,62 @@ section {
   transition: opacity 0.2s ease;
 }
 
+.carousel-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.carousel-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 185, 95, 0.42);
+  background: rgba(11, 33, 25, 0.92);
+  color: var(--gold-bright);
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.carousel-btn:hover {
+  background: rgba(226, 185, 95, 0.2);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.c-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(157, 184, 172, 0.35);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.c-dot.active {
+  width: 24px;
+  background: var(--gold);
+}
+
 /* ===== PRICING ===== */
 .pricing-grid {
   display: grid;

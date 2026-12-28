@@ -124,64 +124,9 @@ function setMatrixMode(mode) {
   renderMatrix();
 }
 
-// Interactive Kitsune Coach Mood Switcher
-const COACH_MOODS = {
-  disbelief: {
-    img: 'assets/kitsune-facepalm.png',
-    badge: 'EGO LEAK 9/10 • DISBELIEF',
-    headline: 'CERTIFIED BUBBLE SUICIDE DETECTED',
-    bullets: [
-      '▸ Pot Odds vs Equity: 42.9% required against your 28.1% equity (-14.8% EV edge).',
-      '▸ Range Read: Villain check-raise on A♠ T♥ 8♦ 5♣ is 64% value vs 13% air.',
-      '▸ Optimal Line: Snap-fold cleanly. Save the curiosity tax for a spot with actual equity.'
-    ]
-  },
-  shark: {
-    img: 'assets/kitsune-shark.png',
-    badge: 'EGO LEAK 1/10 • SHARK GRIN',
-    headline: 'VALUE RAISE — SEND THE INVOICE',
-    bullets: [
-      '▸ Equity Dominance: Your Full House crushes 81.2% of Villain’s continuing range.',
-      '▸ Sizing Edge: At SPR 2.4, a geometric 75% raise extracts max value from Trips & Two Pair.',
-      '▸ Optimal Line: Pile chips in now — checking back leaves half a buy-in on the felt.'
-    ]
-  },
-  debate: {
-    img: 'assets/kitsune-debate.png',
-    badge: 'ELITE DEBATE • PROVE IT',
-    headline: '“HE LOOKED NERVOUS THOUGH”',
-    bullets: [
-      '▸ Ah yes, the legendary live tell — also known as pure adrenaline from holding the nuts.',
-      '▸ Even if Villain bluffs 50% more often than theory, calling 75% pot still bleeds EV.',
-      '▸ Unless you brought an X-ray machine to the table, trust the math over FBI fantasies.'
-    ]
-  },
-  impressed: {
-    img: 'assets/kitsune-impressed.png',
-    badge: 'OPTIMAL LINE • RESPECT',
-    headline: 'DISCIPLINED FOLD — BANKROLL PROTECTED',
-    bullets: [
-      '▸ Bubble Survival: With a 3.31x Bubble Factor, every chip risked costs 2.2x what you win.',
-      '▸ Blocker Discipline: Letting go of marginal top pair preserves your 35 BB stack.',
-      '▸ Next Orbit: Attack the short stacks relentlessly while avoiding covering-stack flips.'
-    ]
-  }
-};
-
-function setCoachMood(key) {
-  const m = COACH_MOODS[key];
-  if (!m) return;
-  document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === key));
-  const img = document.getElementById('coach-img');
-  if (img) img.src = m.img;
-  document.getElementById('coach-badge').textContent = m.badge;
-  document.getElementById('coach-headline').textContent = m.headline;
-  document.getElementById('coach-bullets').innerHTML = m.bullets.map(b => `<li>${b}</li>`).join('');
-}
-
-// Interactive Device Showcase
+// Interactive Device Showcase Carousel
 const SCREENS = [
-  { img: 'assets/screens/01_home_dashboard.png', title: 'Monte Carlo Command Center' },
+  { img: 'assets/screens/01_home_dashboard.png', title: 'TiltMaster Home Dashboard' },
   { img: 'assets/screens/02_hand_solver_3d_range.png', title: '3D Villain Hand Range Matrix' },
   { img: 'assets/screens/03_tiltmaster_kitsune_coach.png', title: 'Kitsune TiltMaster Coach' },
   { img: 'assets/screens/04_compare_strats_3d_diff.png', title: 'Compare Strats 3D Diff' },
@@ -189,17 +134,25 @@ const SCREENS = [
   { img: 'assets/screens/06_spot_trainer_drill.png', title: 'Interactive Spot Trainer' },
   { img: 'assets/screens/07_elite_session_analytics.png', title: 'Elite Session & Leak Analytics' },
 ];
+let currentScreenIdx = 0;
 
 function setShowcaseScreen(idx) {
   const img = document.getElementById('showcase-img');
   if (!img || !SCREENS[idx]) return;
+  currentScreenIdx = idx;
   document.querySelectorAll('.screen-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+  document.querySelectorAll('.c-dot').forEach((el, i) => el.classList.toggle('active', i === idx));
   img.style.opacity = '0.35';
   setTimeout(() => {
     img.src = SCREENS[idx].img;
     img.alt = SCREENS[idx].title;
     img.style.opacity = '1';
   }, 110);
+}
+
+function stepShowcaseScreen(delta) {
+  const next = (currentScreenIdx + delta + SCREENS.length) % SCREENS.length;
+  setShowcaseScreen(next);
 }
 
 // Hero Cycling Quips
@@ -212,7 +165,6 @@ let quipIdx = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
   renderMatrix();
-  setCoachMood('disbelief');
 
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => {

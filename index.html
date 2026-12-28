@@ -56,7 +56,7 @@
         <span class="pill">Offline 3D Poker Solver &bull; Exact ICM &bull; Coach</span>
         <h1>Stop Guessing on the Bubble. <span class="gold-text">Play Like the House.</span></h1>
         <p class="hero-lead">
-          Your pocket Monte Carlo poker lab for Cash tables and MTTs. Run <strong>3D Villain Ranges</strong>, exact <strong>2–9 seat ICM</strong>, <strong>10–100 BB GTO charts</strong>, and <strong>Elite bankroll leak analytics</strong>—100% offline, with zero $100/mo web solver lock-in.
+          Bring <strong>TiltMaster</strong> into your pocket for Cash tables and MTTs. Run <strong>3D Villain Ranges</strong>, exact <strong>2–9 seat ICM</strong>, <strong>10–100 BB GTO charts</strong>, and <strong>Elite bankroll leak analytics</strong>—100% offline, with zero $100/mo web solver lock-in.
         </p>
         <div class="hero-actions">
           <a class="btn-3d btn-gold" href="https://play.google.com/store/apps/details?id=com.tiltsolver.app" target="_blank" rel="noopener">
@@ -227,42 +227,33 @@
   <section id="coach">
     <div class="container">
       <div class="section-header">
-        <span class="pill pill-purple">Meet Your 3D Poker Coach</span>
-        <h2>Brutal Honesty Backed by Real Poker Math</h2>
-        <p>Polite solvers won't stop you from hero-calling a Nit on the river. Click a mood below to see how TiltMaster reacts to your plays.</p>
+        <span class="pill pill-purple">Meet TiltMaster</span>
+        <h2>Your 3D Poker Coach</h2>
       </div>
 
       <div class="coach-stage">
         <div class="coach-visual">
-          <img id="coach-img" src="assets/kitsune-facepalm.png" alt="TiltMaster Kitsune Expression" />
-          <span class="pill pill-emerald" style="margin-top: 8px;">60 FPS Animated Kitsune Spirit</span>
+          <img src="assets/kitsune-smirk.png" alt="Kitsune — TiltMaster 3D Poker Coach" />
+          <span class="pill pill-emerald" style="margin-top: 8px;">Kitsune • TiltMaster</span>
         </div>
 
-        <div>
-          <div class="mood-pills">
-            <button class="mood-btn active" data-mood="disbelief" onclick="setCoachMood('disbelief')">Disbelief (Punt)</button>
-            <button class="mood-btn" data-mood="shark" onclick="setCoachMood('shark')">Shark Grin (Value)</button>
-            <button class="mood-btn" data-mood="debate" onclick="setCoachMood('debate')">Prove It (Debate)</button>
-            <button class="mood-btn" data-mood="impressed" onclick="setCoachMood('impressed')">Respect (ICM Fold)</button>
-          </div>
-
-          <div class="speech-card">
-            <span id="coach-badge" class="pill pill-purple">EGO LEAK 9/10 • DISBELIEF</span>
-            <div id="coach-headline" class="speech-headline">CERTIFIED BUBBLE SUICIDE DETECTED</div>
-            <ul id="coach-bullets" class="speech-bullets"></ul>
-          </div>
+        <div class="speech-card">
+          <span class="pill">Sharp • Direct • Math-Backed</span>
+          <div class="speech-headline">Meet Kitsune</div>
+          <p style="color: var(--muted); font-size: 15.5px; margin: 0;">
+            Kitsune is TiltMaster’s 3D poker coach—bringing sharp, straight-talking hand breakdowns backed by pot odds, SPR, blocker, and ICM math so you protect your stack on every street.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Real-App Showcase -->
+  <!-- Interactive App Showcase -->
   <section id="showcase">
     <div class="container">
       <div class="section-header">
-        <span class="pill">Real Screenshots • Zero Renders</span>
-        <h2>Inside TiltMaster: Monte Carlo Emerald &amp; 18K Gold</h2>
-        <p>Tap any tool below to preview the exact Android experience.</p>
+        <h2>Inside TiltMaster</h2>
+        <p>Explore every screen in the app.</p>
       </div>
 
       <div class="showcase-grid">
@@ -298,8 +289,23 @@
         </div>
 
         <div class="showcase-phone-wrap">
-          <div class="showcase-phone">
-            <img id="showcase-img" src="assets/screens/01_home_dashboard.png" alt="TiltMaster App Screenshot" />
+          <div class="carousel-stage">
+            <div class="showcase-phone">
+              <img id="showcase-img" src="assets/screens/01_home_dashboard.png" alt="TiltMaster App Screenshot" />
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" onclick="stepShowcaseScreen(-1)" aria-label="Previous screenshot">‹</button>
+              <div class="carousel-dots" id="carousel-dots">
+                <button class="c-dot active" onclick="setShowcaseScreen(0)" aria-label="Slide 1"></button>
+                <button class="c-dot" onclick="setShowcaseScreen(1)" aria-label="Slide 2"></button>
+                <button class="c-dot" onclick="setShowcaseScreen(2)" aria-label="Slide 3"></button>
+                <button class="c-dot" onclick="setShowcaseScreen(3)" aria-label="Slide 4"></button>
+                <button class="c-dot" onclick="setShowcaseScreen(4)" aria-label="Slide 5"></button>
+                <button class="c-dot" onclick="setShowcaseScreen(5)" aria-label="Slide 6"></button>
+                <button class="c-dot" onclick="setShowcaseScreen(6)" aria-label="Slide 7"></button>
+              </div>
+              <button class="carousel-btn" onclick="stepShowcaseScreen(1)" aria-label="Next screenshot">›</button>
+            </div>
           </div>
         </div>
       </div>
@@ -533,7 +539,7 @@
     <div class="container">
       <div class="cta-banner">
         <span class="pill">Ready for Your Next Break?</span>
-        <h2>Bring a Monte Carlo Poker Lab in Your Pocket</h2>
+        <h2>Bring TiltMaster Into Your Pocket</h2>
         <p style="color: var(--muted); max-width: 560px; margin: 0 auto 26px;">
           Download TiltMaster on Android today and start your 7-day free trial on Pro or Elite via Google Play.
         </p>
