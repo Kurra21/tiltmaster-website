@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TiltMaster — Contact Us &amp; Support</title>
+  <meta name="description" content="Contact TiltMaster support for help with subscriptions, hand analysis, session exports, feature requests, or privacy inquiries." />
+  <link rel="canonical" href="https://tiltmaster.app/contact.html" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.png" alt="TiltMaster Crest" />
+        <span class="brand-wordmark">Tilt<span>Master</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html" style="color:var(--gold-bright);">Contact Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="delete-account.html">Delete Account</a>
+      </div>
+      <a class="btn-3d btn-gold btn-sm" href="index.html">Back to Site</a>
+    </nav>
+  </div>
+
+  <main class="container" style="padding-top: 44px; padding-bottom: 84px;">
+    <div class="section-header" style="margin-bottom: 36px;">
+      <span class="pill pill-emerald">Player Support</span>
+      <h2>Contact TiltMaster</h2>
+      <p>Questions about Pro or Elite subscriptions, hand analysis, CSV/PDF exports, or feature ideas? Reach us directly anytime.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Direct Support Info Card -->
+      <aside class="card-3d" style="display:flex; flex-direction:column; gap:18px;">
+        <div>
+          <span class="pill">Direct Support Email</span>
+          <h3 style="font-family:var(--font-display); font-size:24px; margin:12px 0 6px;">support@tiltsolver.app</h3>
+          <p style="color:var(--muted); font-size:14px; margin:0;">
+            Send us an email directly or use the form. Elite subscribers receive priority responses.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn-3d btn-gold" href="mailto:support@tiltsolver.app?subject=TiltMaster%20Support">
+            Email Support
+          </a>
+          <button type="button" class="btn-3d btn-glass" id="copy-email-btn" onclick="copySupportEmail()">
+            Copy Email
+          </button>
+        </div>
+
+        <div class="inspector-well" style="margin-top:4px;">
+          <div style="font-family:var(--font-display); font-weight:800; font-size:14px; color:var(--gold-bright); margin-bottom:8px;">
+            QUICK SELF-SERVICE LINKS
+          </div>
+          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; font-size:13.5px;">
+            <li>• Manage billing in <strong>Google Play → Subscriptions</strong></li>
+            <li>• <a href="delete-account.html" style="color:var(--emerald); font-weight:700;">Account &amp; Data Deletion Guide →</a></li>
+            <li>• <a href="privacy-policy.html" style="color:var(--emerald); font-weight:700;">Read Privacy Policy →</a></li>
+          </ul>
+        </div>
+
+        <div style="font-size:12.5px; color:var(--muted); margin-top:auto;">
+          Typical response window: within 24 hours (Elite priority: same day).
+        </div>
+      </aside>
+
+      <!-- Interactive Contact Form Card -->
+      <form class="card-3d contact-form" id="contact-form" onsubmit="handleContactSubmit(event)">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;" class="form-row-2">
+          <label class="field-group">
+            <span>Your Name</span>
+            <input type="text" id="cf-name" placeholder="Alex Rivera" required />
+          </label>
+          <label class="field-group">
+            <span>Your Email</span>
+            <input type="email" id="cf-email" placeholder="you@example.com" required />
+          </label>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;" class="form-row-2">
+          <label class="field-group">
+            <span>Topic</span>
+            <select id="cf-topic">
+              <option value="General Support">General Support</option>
+              <option value="Billing & Subscriptions">Billing &amp; Subscriptions</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="Privacy & Data Request">Privacy &amp; Data Request</option>
+            </select>
+          </label>
+          <label class="field-group">
+            <span>Your Plan</span>
+            <select id="cf-plan">
+              <option value="Free">Free</option>
+              <option value="Pro">TiltMaster Pro</option>
+              <option value="Elite">TiltMaster Elite</option>
+              <option value="Not Installed Yet">Not Installed Yet</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Message</span>
+          <textarea id="cf-message" rows="5" placeholder="Tell us how we can help..." required></textarea>
+        </label>
+
+        <button type="submit" class="btn-3d btn-emerald" style="width:100%;">
+          Send Message to support@tiltsolver.app
+        </button>
+        <p id="cf-status" style="margin:0; font-size:13px; color:var(--emerald); min-height:18px;"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div class="brand">
+          <img class="brand-icon" src="assets/icon.png" alt="TiltMaster" style="width:32px;height:32px;" />
+          <span class="brand-wordmark" style="font-size:18px;">Tilt<span>Master</span></span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="delete-account.html">Account Deletion</a>
+          <a href="mailto:support@tiltsolver.app">support@tiltsolver.app</a>
+        </div>
+      </div>
+      <div style="font-size:12.5px;">&copy; 2026 TiltMaster (tiltmaster.app). 18+ Educational Poker Strategy Companion.</div>
+    </div>
+  </footer>
+
+  <script>
+    function copySupportEmail() {
+      const btn = document.getElementById('copy-email-btn');
+      navigator.clipboard?.writeText('support@tiltsolver.app').then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Email'; }, 2000);
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const topic = document.getElementById('cf-topic').value;
+      const plan = document.getElementById('cf-plan').value;
+      const message = document.getElementById('cf-message').value.trim();
+
+      const subject = encodeURIComponent(`[TiltMaster ${plan}] ${topic} — ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nReply Email: ${email}\nPlan: ${plan}\nTopic: ${topic}\n\n${message}\n`
+      );
+      window.location.href = `mailto:support@tiltsolver.app?subject=${subject}&body=${body}`;
+      document.getElementById('cf-status').textContent =
+        'Opening your email app addressed to support@tiltsolver.app…';
+    }
+  </script>
+</body>
+</html>
