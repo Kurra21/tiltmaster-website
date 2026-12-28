@@ -124,7 +124,7 @@ function setMatrixMode(mode) {
   renderMatrix();
 }
 
-// Interactive Device Showcase Carousel
+// Interactive Device Showcase
 const SCREENS = [
   { img: 'assets/screens/01_home_dashboard.png', title: 'TiltMaster Home Dashboard' },
   { img: 'assets/screens/02_hand_solver_3d_range.png', title: '3D Villain Hand Range Matrix' },
@@ -134,25 +134,17 @@ const SCREENS = [
   { img: 'assets/screens/06_spot_trainer_drill.png', title: 'Interactive Spot Trainer' },
   { img: 'assets/screens/07_elite_session_analytics.png', title: 'Elite Session & Leak Analytics' },
 ];
-let currentScreenIdx = 0;
 
 function setShowcaseScreen(idx) {
   const img = document.getElementById('showcase-img');
   if (!img || !SCREENS[idx]) return;
-  currentScreenIdx = idx;
   document.querySelectorAll('.screen-item').forEach((el, i) => el.classList.toggle('active', i === idx));
-  document.querySelectorAll('.c-dot').forEach((el, i) => el.classList.toggle('active', i === idx));
   img.style.opacity = '0.35';
   setTimeout(() => {
     img.src = SCREENS[idx].img;
     img.alt = SCREENS[idx].title;
     img.style.opacity = '1';
   }, 110);
-}
-
-function stepShowcaseScreen(delta) {
-  const next = (currentScreenIdx + delta + SCREENS.length) % SCREENS.length;
-  setShowcaseScreen(next);
 }
 
 // Hero Cycling Quips
