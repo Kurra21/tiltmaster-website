@@ -38,17 +38,18 @@
 
       <p>TiltMaster (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the App&rdquo;) is an educational poker strategy, hand-analysis, Exact ICM, and bankroll session-tracking companion designed exclusively for adults aged 18 and older. TiltMaster does not offer real-money gambling, wagering, or cash prizes.</p>
 
-      <h2>1. Information Stored On Your Device</h2>
-      <p>TiltMaster is built offline-first. Your poker data stays locally on your Android device unless you choose to export a PDF or CSV file yourself:</p>
+      <h2>1. Information We Collect &amp; Sync</h2>
+      <p>TiltMaster works offline-first for hand solving, charts, ICM, and Spot Trainer drills. You may optionally create a TiltMaster account to sync your subscription tier and bankroll history across devices:</p>
       <ul>
-        <li><strong>Optional Account Profile:</strong> Display name, email address, and salted password hash stored locally on your device so your preferences and plan stay aligned.</li>
-        <li><strong>Poker Study &amp; Session Data:</strong> Solved hands (automatically retained on a rolling 7-day window), TiltMaster analysis reports, Spot Trainer stats, Tilt Reset check-ins, Cash/MTT sessions, and Ego Leak summaries.</li>
-        <li><strong>Subscription &amp; Consent Preferences:</strong> Active subscription tier (Free, Pro, or Elite), Google Play purchase token (for entitlement restoration), 18+ age confirmation, and your ad/consent choices.</li>
+        <li><strong>Optional Cloud Account Profile (Google Firebase Authentication):</strong> Display name and email address so your subscription tier and poker profile stay linked to your account across devices. Passwords are handled securely by Google Firebase Authentication and are never stored in plaintext.</li>
+        <li><strong>Synced Subscription &amp; Session Data (Google Cloud Firestore):</strong> When signed in, your active plan tier (Free, Pro, or Elite), platform entitlement metadata, Cash/MTT sessions, and Ego Leak summaries sync securely to your private Firebase Cloud Firestore profile and cache locally on your device for offline casino use.</li>
+        <li><strong>Local Device Data:</strong> Solved hands (rolling 7-day retention), TiltMaster analysis reports, Spot Trainer stats, Tilt Reset check-ins, 18+ age confirmation, and your ad/consent preferences remain stored on your device.</li>
       </ul>
 
       <h2>2. Advertising, Google Play Billing &amp; Third-Party Services</h2>
       <ul>
-        <li><strong>Google Play Billing:</strong> Subscriptions (Pro and Elite, each with a 7-day free trial) are processed exclusively by Google Play. We never receive or store your credit card or payment details.</li>
+        <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Powers optional email/password sign-in, password reset emails, and encrypted cross-device syncing of your profile, subscription tier, and sessions.</li>
+        <li><strong>Google Play Billing:</strong> Subscriptions (Pro at $9.99/mo and Elite at $19.99/mo, each with a 7-day free trial) are processed exclusively by Google Play. We never receive or store your credit card or payment details.</li>
         <li><strong>Google AdMob &amp; User Messaging Platform (UMP):</strong> Free-tier users who confirm they are 18+ and enable ads may see Google AdMob banner, interstitial, or opt-in rewarded video ads. Pro and Elite subscribers (including active free trials) never see ads. Personalized ads are disabled by default unless you explicitly enable them.</li>
         <li><strong>On-Device Processing:</strong> TiltMaster&rsquo;s hand analysis, 3D villain ranges, Exact ICM calculator, Preflop charts, and optional Ultra Pack run locally on your device.</li>
       </ul>
@@ -61,7 +62,7 @@
       <ul>
         <li>Review or withdraw ad consent via Google&rsquo;s UMP privacy options form.</li>
         <li>Export your local account data (JSON), export your 7-day hand history (PDF), or export date-range sessions and leak analytics (CSV/PDF).</li>
-        <li>Permanently delete your local account and all stored app data with one tap. See our <a href="delete-account.html" style="color:var(--gold);">Account Deletion Guide</a>.</li>
+        <li>Permanently delete your TiltMaster cloud account (Firebase Auth &amp; Firestore synced data) and all local device data with one tap. See our <a href="delete-account.html" style="color:var(--gold);">Account Deletion Guide</a>.</li>
       </ul>
 
       <h2>5. Age Requirement (18+)</h2>
