@@ -41,14 +41,14 @@
       <aside class="card-3d" style="display:flex; flex-direction:column; gap:18px;">
         <div>
           <span class="pill">Direct Support Email</span>
-          <h3 style="font-family:var(--font-display); font-size:24px; margin:12px 0 6px;">support@tiltsolver.app</h3>
+          <h3 style="font-family:var(--font-display); font-size:24px; margin:12px 0 6px;">support@tiltmaster.app</h3>
           <p style="color:var(--muted); font-size:14px; margin:0;">
             Send us an email directly or use the form. Elite subscribers receive priority responses.
           </p>
         </div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="btn-3d btn-gold" href="mailto:support@tiltsolver.app?subject=TiltMaster%20Support">
+          <a class="btn-3d btn-gold" href="mailto:support@tiltmaster.app?subject=TiltMaster%20Support">
             Email Support
           </a>
           <button type="button" class="btn-3d btn-glass" id="copy-email-btn" onclick="copySupportEmail()">
@@ -113,7 +113,7 @@
         </label>
 
         <button type="submit" class="btn-3d btn-emerald" style="width:100%;">
-          Send Message to support@tiltsolver.app
+          Send Message to support@tiltmaster.app
         </button>
         <p id="cf-status" style="margin:0; font-size:13px; color:var(--emerald); min-height:18px;"></p>
       </form>
@@ -132,7 +132,7 @@
           <a href="contact.html">Contact Us</a>
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="delete-account.html">Account Deletion</a>
-          <a href="mailto:support@tiltsolver.app">support@tiltsolver.app</a>
+          <a href="mailto:support@tiltmaster.app">support@tiltmaster.app</a>
         </div>
       </div>
       <div style="font-size:12.5px;">&copy; 2026 TiltMaster (tiltmaster.app). 18+ Educational Poker Strategy Companion.</div>
@@ -142,7 +142,7 @@
   <script>
     function copySupportEmail() {
       const btn = document.getElementById('copy-email-btn');
-      navigator.clipboard?.writeText('support@tiltsolver.app').then(() => {
+      navigator.clipboard?.writeText('support@tiltmaster.app').then(() => {
         btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = 'Copy Email'; }, 2000);
       });
@@ -160,9 +160,9 @@
       const body = encodeURIComponent(
         `Name: ${name}\nReply Email: ${email}\nPlan: ${plan}\nTopic: ${topic}\n\n${message}\n`
       );
-      window.location.href = `mailto:support@tiltsolver.app?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:support@tiltmaster.app?subject=${subject}&body=${body}`;
       document.getElementById('cf-status').textContent =
-        'Opening your email app addressed to support@tiltsolver.app…';
+        'Opening your email app addressed to support@tiltmaster.app…';
     }
   </script>
 </body>
